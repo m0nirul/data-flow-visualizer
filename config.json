@@ -1,0 +1,11 @@
+{
+	"nodes": [
+		"Source",
+		"Processor",
+		"Sink"
+	],
+	"edges": [
+		{"from": "Source", "to": "Processor"},
+		{"from": "Processor", "to": "Sink"}
+	]
+}
