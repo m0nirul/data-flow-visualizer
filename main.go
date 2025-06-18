@@ -1,16 +1,29 @@
 package main
 
 import (
+    "encoding/json"
     "fmt"
-    "os"
-    "data-flow-visualizer/ascii"
+    "io/ioutil"
+    "time"
 )
 
+var config Config
+
+type Config struct {
+    FlowRepresentation string `json:"flow_representation"`
+}
+
+func loadConfig() {
+    file, _ := ioutil.ReadFile("config.json")
+    _ = json.Unmarshal(file, &config)
+}
+
 func main() {
-    // Example data flow
-    data := "Data Flow Visualizer\n-------"
-    // Render ASCII art
-    asciiArt := ascii.RenderASCIIArt(data)
-    // Print to terminal
-    fmt.Println(asciiArt)
+    loadConfig()
+    for {
+        // Simulate real-time data flow
+        data := "Data Flow"
+        RenderASCIIArt(data)
+        time.Sleep(2 * time.Second)
+    }
 }
