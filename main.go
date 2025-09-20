@@ -1,16 +1,12 @@
 package main
 
 import (
-    "data-flow-visualizer/ascii"
+    "log"
+    "data-flow-visualizer/tracker"
 )
 
 func main() {
-    data := []string{
-        "Start -> Process1 -> Process2 -> End",
-        "           |         |         |",
-        "           v         v         v",
-        "           Data1 -> Data2 -> Data3",
-    }
-    flow := ascii.NewASCIIFlow(data)
-    flow.GenerateFlow(data)
+    tracker := tracker.NewDataFlowTracker()
+    tracker.StartTracking()
+    log.Println("Real-time data flow tracking started.")
 }
