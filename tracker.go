@@ -1,32 +1,37 @@
 package main
 
 import (
-    "time"
-    "sync"
+	"fmt"
+	"time"
 )
 
-// DataFlowTracker tracks the real-time data flow
-type DataFlowTracker struct {
-    dataFlow map[string][]string
-    mu        sync.Mutex
+type Tracker struct {
+	DataFlow map[string][]string
+	LastUpdate time.Time
 }
 
-// NewDataFlowTracker initializes a new DataFlowTracker
-func NewDataFlowTracker() *DataFlowTracker {
-    return &DataFlowTracker{
-        dataFlow: make(map[string][]string),
-    }
+func NewTracker() *Tracker {
+	return &Tracker{
+		DataFlow: make(map[string][]string),
+		LastUpdate: time.Now(),
+	}
 }
 
-// StartTracking starts the real-time data flow tracking
-func (t *DataFlowTracker) StartTracking() {
-    ticker := time.NewTicker(1 * time.Second)
-    go func() {
-        for range ticker.C {
-            t.mu.Lock()
-            // Simulate data flow tracking logic
-            // This will be expanded in future commits
-            t.mu.Unlock()
-        }
-    }()
+func (t *Tracker) UpdateFlow(source, destination string) {
+	if _, exists := t.DataFlow[source]; !exists {
+		 t.DataFlow[source] = []string{destination}
+	} else {
+		 t.DataFlow[source] = append(t.DataFlow[source], destination)
+	}
+	 t.LastUpdate = time.Now()
+}
+
+func (t *Tracker) GetFlow() map[string][]string {
+	return t.DataFlow
+}
+
+func (t *Tracker) PrintFlow() {
+	for source, destinations := range t.DataFlow {
+		fmt.Printf("Source: %s -> Destinations: %v\n", source, destinations)
+	}
 }
