@@ -1,37 +1,38 @@
 package main
 
 import (
-	"fmt"
-	"time"
+    "fmt"
+    "time"
 )
 
+// Tracker struct to manage data flow tracking
 type Tracker struct {
-	DataFlow map[string][]string
-	LastUpdate time.Time
+    DataFlow map[string][]string
+    LastUpdated time.Time
 }
 
+// NewTracker initializes a new Tracker
 func NewTracker() *Tracker {
-	return &Tracker{
-		DataFlow: make(map[string][]string),
-		LastUpdate: time.Now(),
-	}
+    return &Tracker{
+        DataFlow: make(map[string][]string),
+        LastUpdated: time.Now(),
+    }
 }
 
-func (t *Tracker) UpdateFlow(source, destination string) {
-	if _, exists := t.DataFlow[source]; !exists {
-		 t.DataFlow[source] = []string{destination}
-	} else {
-		 t.DataFlow[source] = append(t.DataFlow[source], destination)
-	}
-	 t.LastUpdate = time.Now()
+// UpdateDataFlow updates the data flow map
+func (t *Tracker) UpdateDataFlow(source string, data string) {
+    if _, exists := t.DataFlow[source]; !exists {
+        t.DataFlow[source] = []string{}
+    }
+    t.DataFlow[source] = append(t.DataFlow[source], data)
+    t.LastUpdated = time.Now()
 }
 
-func (t *Tracker) GetFlow() map[string][]string {
-	return t.DataFlow
-}
-
-func (t *Tracker) PrintFlow() {
-	for source, destinations := range t.DataFlow {
-		fmt.Printf("Source: %s -> Destinations: %v\n", source, destinations)
-	}
+// PrintDataFlow prints the current data flow map
+func (t *Tracker) PrintDataFlow() {
+    fmt.Println("Data Flow:")
+    for source, data := range t.DataFlow {
+        fmt.Printf("%s: %v\n", source, data)
+    }
+    fmt.Printf("Last Updated: %v\n", t.LastUpdated)
 }
